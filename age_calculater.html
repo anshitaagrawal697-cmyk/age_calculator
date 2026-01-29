@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    /* body {
+      font-family: Arial;
+    }
+    .container {
+      margin-top: 50px;
+      border: 1px solid #ccc;
+      padding: 20px;
+      display: inline-block;
+      border-radius: 10px;
+    }
+    .main div {
+      margin: 10px;
+    }
+    input[type="number"], input[type="text"] {
+      padding: 5px;
+      width: 150px;
+    }
+    input[type="button"] {
+      padding: 8px 15px;
+      background-color: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    input[type="button"]:hover {
+      background-color: darkgreen;
+    }
+  </style> */
+</head>
+<body>
+
+  <center>
+    <div class="container">
+      <div class="heading">
+        <h1>Age Calculator</h1>
+      </div>
+      <div class="main">
+        <div class="date">
+          <label for="date">Date</label><br>
+          <input type="number" id="date" placeholder="DD">
+        </div>
+        <div>
+          <label for="month">Month</label><br>
+          <input type="number" id="month" placeholder="MM">
+        </div>
+        <div>
+          <label for="year">Year</label><br>
+          <input type="number" id="year" placeholder="YYYY">
+        </div>
+        <div>
+          <input type="button" value="Enter" id="sub" onclick="calculate_age()">
+        </div>
+        <div>
+          <label>Your Age:</label><br>
+          <input type="text" id="output" readonly>
+        </div>
+      </div>
+    </div>
+  </center>
+
+  <script>
+    function calculate_age() {
+      var date = parseInt(document.getElementById("date").value);
+      var month = parseInt(document.getElementById("month").value) - 1; // 0-based
+      var year = parseInt(document.getElementById("year").value);
+
+      if (isNaN(date) || isNaN(month) || isNaN(year)) {
+        document.getElementById("output").value = "Please fill all fields!";
+        return;
+      }
+
+      var today = new Date();
+      var curr_date = today.getDate();
+      var curr_month = today.getMonth(); // 0-based
+      var curr_year = today.getFullYear();
+
+      var final_year = curr_year - year;
+      var final_month = curr_month - month;
+      var final_date = curr_date - date;
+
+      if (final_date < 0) {
+        final_date += 30; // approx
+        final_month--;
+      }
+
+      if (final_month < 0) {
+        final_month += 12;
+        final_year--;
+      }
+
+      var result = final_year + " Years, " + final_month + " Months, " + final_date + " Days";
+      document.getElementById("output").value = result;
+    }
+  </script>
+
+</body>
+</html>
